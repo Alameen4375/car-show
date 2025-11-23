@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Brand Showcase</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #ececec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MAIN FRAME */
+.frame {
+    width: 90%;
+    max-width: 1100px;
+    height: 90vh;
+    background: #fff;
+    border-radius: 40px;
+    position: relative;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+/* WATERMARK NUMBER */
+#watermark {
+    position: absolute;
+    left: -50px;
+    top: 20px;
+    font-size: 260px;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.171);
+    z-index: 0;
+}
+
+
+/* PLAY / PAUSE */
+.controls {
+    position: absolute;
+    right: 35px;
+    top: 45%;
+    z-index: 20;
+}
+.controls button {
+    display: block;
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 50%;
+    border: none;
+    margin-bottom: 12px;
+    font-size: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+/* DOTS RIGHT SIDE */
+.side-nav {
+    position: absolute;
+    right: 25px;
+    bottom: 40px;
+}
+.side-nav .dot {
+    width: 16px;
+    height: 16px;
+    background: #bbb;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+.side-nav .dot.active {
+    background: #000;
+}
+
+/* CAR IMAGE */
+.image-wrapper {
+    position: absolute;
+    left: 200px;
+    top: 150px;
+    width: 70%;
+    height: auto;
+    display: flex;
+    z-index: 5;
+}
+#carImage {
+    width: 100%;
+    filter: drop-shadow(0 30px 30px rgba(0,0,0,0.3));
+    transition: 0.4s ease;
+}
+
+/* Hover 3D Tilt */
+#carImage:hover {
+    transform: scale(1.05) rotateY(4deg);
+}
+
+/* BOTTOM STATS */
+.stats {
+    position: absolute;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 45px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 15;
+}
+.stat-item h4 {
+    font-size: 26px;
+}
+.stat-item p {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+
+    .frame {
+        height: 95vh;
+        padding: 20px;
+    }
+
+    .logo-box {
+        width: 90px;
+    }
+
+    #watermark {
+        font-size: 140px;
+        left: -20px;
+        top: 10px;
+    }
+
+    .image-wrapper {
+        left: 20px;
+        width: 90%;
+        top: 150px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+
+    <!-- BRAND ICON -->
+    <div class="logo-box">
+        <img id="brandLogo" src="images/rollroyce.png" alt="">
+    </div>
+
+    <!-- BIG WATERMARK NUMBER -->
+    <div id="watermark">1</div>
+
+    <!-- PLAY / PAUSE -->
+    <div class="controls">
+        <button id="playBtn">▶</button>
+        <button id="pauseBtn">⏸</button>
+    </div>
+
+    <!-- SIDE DOTS -->
+    <div class="side-nav">
+        <div class="dot active" data-brand="0"></div>
+        <div class="dot" data-brand="1"></div>
+        <div class="dot" data-brand="2"></div>
+        <div class="dot" data-brand="3"></div>
+    </div>
+
+    <!-- CAR IMAGE -->
+    <div class="image-wrapper">
+        <img id="carImage" src="images/rollroyce.png" alt="">
+    </div>
+
+    <!-- BOTTOM STATS -->
+    <div class="stats">
+        <div class="stat-item">
+            <h4 id="statYear">2019</h4>
+            <p>Model Year</p>
+        </div>
+
+        <div class="stat-item">
+            <h4 id="statSpeed">160mph</h4>
+            <p>Top Speed</p>
+        </div>
+
+        <div class="stat-item">
+            <h4 id="statEngine">3.3L</h4>
+            <p>Engine</p>
+        </div>
+
+        <div class="stat-item">
+            <h4 id="statPrice">$350,000</h4>
+            <p>Price</p>
+        </div>
+    </div>
+
+</div>
+
+<script>// BRAND DATA
+const brands = [
+    {
+        name: "rollsroyce",
+      logo: "images/rollsroyce.png",
+        images: ["images/rollroyce.png", "images/rollroyce1.png"],
+        specs: ["2019","160mph","3.3L","$350,000"],
+        watermark: " GS1"
+    },
+    {
+        name: "dodge",
+    
+        images: ["images/dodge1.png", "images/dodge.png"],
+        specs: ["2022","210mph","4.0L","$420,000"],
+        watermark: "GTA 5"
+    },
+    {
+        name: "supera ",
+       
+        images: ["images/supra.png", "images/supra1.png"],
+        specs: ["2023","198mph","3.5L","$500,000"],
+        watermark: "MK 4"
+    },
+    {
+        name: "defender",
+        
+        images: ["images/defender.png", "images/defender1.png"],
+        specs: ["2021","180mph","3.0L","$280,000"],
+        watermark: "D 110"
+    }
+];
+
+let brandIndex = 0;
+let imageIndex = 0;
+let autoplay;
+
+// DOM
+const logo = document.getElementById("brandLogo");
+const carImg = document.getElementById("carImage");
+const watermark = document.getElementById("watermark");
+
+// Stats
+const Y = document.getElementById("statYear");
+const S = document.getElementById("statSpeed");
+const E = document.getElementById("statEngine");
+const P = document.getElementById("statPrice");
+
+// Load brand data
+function loadBrand() {
+
+    let b = brands[brandIndex];
+
+    logo.src = b.logo;
+    watermark.textContent = b.watermark;
+
+    carImg.src = b.images[imageIndex];
+
+    Y.textContent = b.specs[0];
+    S.textContent = b.specs[1];
+    E.textContent = b.specs[2];
+    P.textContent = b.specs[3];
+
+    // GSAP Animations
+    gsap.fromTo(logo, {scale:0, opacity:0}, {scale:1, opacity:1, duration:1});
+    gsap.fromTo("#carImage", {x:300, opacity:0}, {x:0, opacity:1, duration:1.3});
+    gsap.fromTo(".stats", {y:50, opacity:0}, {y:0, opacity:1, duration:1.2});
+    gsap.fromTo("#watermark", {opacity:0}, {opacity:1, duration:1.2});
+
+    updateDots();
+}
+
+// Next image / brand
+function nextSlide() {
+    imageIndex++;
+    if (imageIndex >= brands[brandIndex].images.length) {
+        imageIndex = 0;
+        brandIndex++;
+        if (brandIndex >= brands.length) brandIndex = 0;
+    }
+    loadBrand();
+}
+
+// Auto-play
+function startAuto() {
+    autoplay = setInterval(nextSlide, 10000); // 10 sec
+}
+function pauseAuto() {
+    clearInterval(autoplay);
+}
+
+// Buttons
+document.getElementById("playBtn").onclick = startAuto;
+document.getElementById("pauseBtn").onclick = pauseAuto;
+
+// Side dots
+document.querySelectorAll(".dot").forEach(dot => {
+    dot.onclick = () => {
+        brandIndex = Number(dot.dataset.brand);
+        imageIndex = 0;
+        loadBrand();
+    };
+});
+
+function updateDots() {
+    document.querySelectorAll(".dot").forEach(d => d.classList.remove("active"));
+    document.querySelectorAll(".dot")[brandIndex].classList.add("active");
+}
+
+// Start
+loadBrand();
+startAuto();
+</script>
+</body>
+</html>
